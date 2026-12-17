@@ -1,0 +1,28 @@
+
+# WordPress core
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/xmlrpc.php
+/license.txt
+/readme.html
+
+# WordPress configuration
+/wp-config.php
+
+# User uploads
+/wp-content/uploads/
+
+# Plugins
+/wp-content/plugins/
+
+# Cache
+/wp-content/cache/
+
+# Logs
+*.log
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
