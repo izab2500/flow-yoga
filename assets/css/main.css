@@ -110,6 +110,37 @@ button {
     font-size: 15px;
 }
 
+
+.primary-navigation a {
+    position: relative;
+    text-decoration: none;
+}
+
+.primary-navigation a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 0;
+    height: 2px;
+    background-color: #78836B;
+    transition: width 0.2s ease;
+}
+
+.primary-navigation a:hover::after,
+.primary-navigation .current-menu-item > a::after,
+.primary-navigation .current_page_item > a::after,
+.primary-navigation .current-menu-ancestor > a::after,
+.primary-navigation .current_page_ancestor > a::after {
+    width: 100%;
+}
+
+.primary-navigation a:focus-visible {
+    outline: 2px solid #78836B;
+    outline-offset: 5px;
+}
+
+
 .menu-toggle {
     display: none;
     padding: 8px;
