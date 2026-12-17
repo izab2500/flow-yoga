@@ -128,10 +128,10 @@ button {
 }
 
 .primary-navigation a:hover::after,
-.primary-navigation .current-menu-item > a::after,
-.primary-navigation .current_page_item > a::after,
-.primary-navigation .current-menu-ancestor > a::after,
-.primary-navigation .current_page_ancestor > a::after {
+.primary-navigation .current-menu-item>a::after,
+.primary-navigation .current_page_item>a::after,
+.primary-navigation .current-menu-ancestor>a::after,
+.primary-navigation .current_page_ancestor>a::after {
     width: 100%;
 }
 
@@ -1328,5 +1328,167 @@ button {
 
     .about-studio__photo {
         height: 260px;
+    }
+}
+
+
+/* Yoga classes hero section */
+.yoga-hero {
+    padding: 100px 24px;
+    background-color: #F5F1E9;
+    text-align: center;
+}
+
+.yoga-hero__inner {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.yoga-hero__eyebrow {
+    margin: 0 0 16px;
+    color: #78836B;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.yoga-hero__title {
+    margin: 0 0 24px;
+    color: #333B32;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.yoga-hero__text {
+    max-width: 720px;
+    margin: 0 auto 32px;
+    color: #292925;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+@media (max-width: 540px) {
+    .yoga-hero {
+        padding: 64px 24px;
+    }
+
+    .yoga-hero__title {
+        font-size: 38px;
+    }
+
+    .yoga-hero__text {
+        font-size: 16px;
+    }
+}
+
+
+/* Yoga classes section */
+.yoga-classes {
+    padding: 80px 24px;
+    background-color: #FFFFFF;
+}
+
+.yoga-classes__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.yoga-classes__heading {
+    margin-bottom: 48px;
+    text-align: center;
+}
+
+.yoga-classes__eyebrow {
+    margin: 0 0 12px;
+    color: #78836B;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.yoga-classes__title {
+    margin: 0;
+    color: #333B32;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.yoga-classes__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+}
+
+.yoga-class-card {
+    background-color: #F5F1E9;
+}
+
+.yoga-class-card__image {
+    width: 100%;
+    height: 260px;
+    background-color: #D8DFD0;
+}
+
+.yoga-class-card__photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.yoga-class-card__content {
+    padding: 24px;
+    text-align: center;
+}
+
+.yoga-class-card__title {
+    margin: 0 0 12px;
+    color: #333B32;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.yoga-class-card__text {
+    margin: 0;
+    color: #292925;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Responsive yoga classes section */
+@media (max-width: 870px) {
+    .yoga-classes__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 540px) {
+    .yoga-classes {
+        padding: 48px 24px;
+    }
+
+    .yoga-classes__heading {
+        margin-bottom: 32px;
+    }
+
+    .yoga-classes__title {
+        font-size: 34px;
+    }
+
+    .yoga-classes__grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .yoga-class-card__image {
+        height: 240px;
     }
 }
