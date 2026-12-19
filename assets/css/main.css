@@ -1492,3 +1492,1023 @@ button {
         height: 240px;
     }
 }
+
+
+/* Booking hero section */
+.booking-hero {
+    padding: 100px 24px;
+    background-color: #F5F1E9;
+    text-align: center;
+}
+
+.booking-hero__inner {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.booking-hero__eyebrow {
+    margin: 0 0 16px;
+    color: #78836B;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.booking-hero__title {
+    margin: 0 0 24px;
+    color: #333B32;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.booking-hero__text {
+    max-width: 720px;
+    margin: 0 auto;
+    color: #292925;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+@media (max-width: 540px) {
+    .booking-hero {
+        padding: 64px 24px;
+    }
+
+    .booking-hero__title {
+        font-size: 38px;
+    }
+
+    .booking-hero__text {
+        font-size: 16px;
+    }
+}
+
+
+/* Booking timetable */
+.booking-timetable {
+    padding: 80px 24px;
+    background-color: #FFFFFF;
+}
+
+.booking-timetable,
+.booking-timetable * {
+    box-sizing: border-box;
+}
+
+.booking-timetable .gb-tt-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    color: #292925;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.booking-timetable .gb-tt-heading,
+.booking-timetable .gb-tt-day-head,
+.booking-timetable .gb-tt-card-title {
+    color: #333B32;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.booking-timetable .gb-tt-heading {
+    font-size: 40px;
+    font-weight: 500;
+}
+
+.booking-timetable .gb-tt-lede {
+    color: #292925;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Week navigation */
+.booking-timetable .gb-wk {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 32px 0;
+    padding: 24px;
+    background-color: #F5F1E9;
+    border: 1px solid #D8DFD0;
+}
+
+.booking-timetable .gb-wk__title {
+    color: #333B32;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+}
+
+.booking-timetable .gb-wk__nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.booking-timetable .gb-wk__today,
+.booking-timetable .gb-wk__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid #78836B;
+    border-radius: 4px;
+    background-color: #FFFFFF;
+    color: #333B32;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+}
+
+.booking-timetable .gb-wk__today:hover,
+.booking-timetable .gb-wk__arrow:hover {
+    background-color: #333B32;
+    color: #FFFFFF;
+}
+
+/* Timetable navigation */
+.booking-timetable .gb-tt-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.booking-timetable .gb-tt-days {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.booking-timetable .gb-tt-days a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 64px;
+    padding: 10px 12px;
+    border: 1px solid #D8DFD0;
+    border-radius: 4px;
+    background-color: #F5F1E9;
+    color: #333B32;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: none;
+    text-align: center;
+}
+
+.booking-timetable .gb-tt-days a:hover,
+.booking-timetable .gb-tt-days a.is-active {
+    background-color: #333B32;
+    color: #FFFFFF;
+}
+
+.booking-timetable .gb-tt-filter .gb-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.booking-timetable .gb-tt-filter .gb-nav li a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid #D8DFD0;
+    border-radius: 4px;
+    background-color: #FFFFFF;
+    color: #333B32;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: none;
+}
+
+.booking-timetable .gb-tt-filter .gb-nav li.active a,
+.booking-timetable .gb-tt-filter .gb-nav li a:hover {
+    background-color: #333B32;
+    color: #FFFFFF;
+}
+
+/* Timetable days */
+.booking-timetable .gb-tt-day {
+    margin-bottom: 32px;
+}
+
+.booking-timetable .gb-tt-day-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #D8DFD0;
+}
+
+.booking-timetable .gb-tt-day-name {
+    font-size: 28px;
+}
+
+.booking-timetable .gb-tt-day-date,
+.booking-timetable .gb-tt-day-count {
+    color: #78836B;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+}
+
+/* Class cards */
+.booking-timetable .gb-tt-card {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 16px;
+    padding: 24px;
+    border: 1px solid #D8DFD0;
+    border-radius: 4px;
+    background-color: #F5F1E9;
+}
+
+.booking-timetable .gb-tt-card-time {
+    color: #78836B;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.booking-timetable .gb-tt-card-main {
+    min-width: 0;
+}
+
+.booking-timetable .gb-tt-card-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 28px;
+    font-weight: 500;
+}
+
+.booking-timetable .gb-tt-card-title a {
+    color: #333B32;
+    text-decoration: none;
+}
+
+.booking-timetable .gb-tt-card-trainer {
+    margin-top: 8px;
+    color: #292925;
+    font-size: 14px;
+}
+
+.booking-timetable .gb-tt-card-trainer a {
+    color: #78836B;
+    text-decoration: none;
+}
+
+.booking-timetable .gb-tt-seats {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 4px;
+    background-color: #D8DFD0;
+    color: #333B32;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+}
+
+/* Focus states */
+.booking-timetable a:focus-visible,
+.booking-timetable button:focus-visible {
+    outline: 2px solid #78836B;
+    outline-offset: 3px;
+}
+
+/* Tablet */
+@media (max-width: 870px) {
+    .booking-timetable {
+        padding: 64px 24px;
+    }
+
+    .booking-timetable .gb-tt-bar {
+        flex-direction: column;
+    }
+
+    .booking-timetable .gb-tt-card {
+        grid-template-columns: 90px minmax(0, 1fr);
+        gap: 16px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 540px) {
+    .booking-timetable {
+        padding: 48px 16px;
+    }
+
+    .booking-timetable .gb-tt-heading {
+        font-size: 34px;
+    }
+
+    .booking-timetable .gb-wk {
+        padding: 16px;
+    }
+
+    .booking-timetable .gb-wk__title {
+        font-size: 24px;
+    }
+
+    .booking-timetable .gb-wk__nav {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .booking-timetable .gb-wk__today,
+    .booking-timetable .gb-wk__arrow {
+        padding: 9px 12px;
+    }
+
+    .booking-timetable .gb-tt-days {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        width: 100%;
+        gap: 8px;
+    }
+
+    .booking-timetable .gb-tt-days a {
+        min-width: 0;
+        width: 100%;
+        padding: 10px 4px;
+        overflow-wrap: anywhere;
+    }
+
+    .booking-timetable .gb-tt-filter {
+        width: 100%;
+    }
+
+    .booking-timetable .gb-tt-filter .gb-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+    }
+
+    .booking-timetable .gb-tt-filter .gb-nav li,
+    .booking-timetable .gb-tt-filter .gb-nav li a {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .booking-timetable .gb-tt-filter .gb-nav li a {
+        padding: 10px 8px;
+        text-align: center;
+    }
+
+    .booking-timetable .gb-tt-day-name {
+        font-size: 25px;
+    }
+
+    .booking-timetable .gb-tt-card {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 18px;
+    }
+
+    .booking-timetable .gb-tt-card-time {
+        font-size: 14px;
+    }
+
+    .booking-timetable .gb-tt-card-title {
+        font-size: 25px;
+    }
+}
+
+
+/* Yoga class detail */
+body.single-gym_builder_class .gym-builder-single-class-wrapper {
+    padding: 80px 24px;
+    background-color: #F5F1E9;
+}
+
+body.single-gym_builder_class .post-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+body.single-gym_builder_class .class-single {
+    color: #292925;
+    font-family: 'DM Sans', sans-serif;
+}
+
+body.single-gym_builder_class .single-class-inner {
+    overflow: hidden;
+    border: 1px solid #D8DFD0;
+    border-radius: 4px;
+    background-color: #FFFFFF;
+}
+
+body.single-gym_builder_class .class-thumb {
+    min-height: 260px;
+    background-color: #D8DFD0;
+}
+
+body.single-gym_builder_class .class-thumb-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    background-color: #D8DFD0 !important;
+    color: #333B32;
+}
+
+body.single-gym_builder_class .class-thumb-fallback span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 500;
+}
+
+body.single-gym_builder_class .class-single-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 48px;
+    padding: 48px;
+}
+
+body.single-gym_builder_class .entry-content {
+    min-width: 0;
+}
+
+body.single-gym_builder_class .entry-title {
+    margin: 0 0 32px;
+    color: #333B32;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 500;
+}
+
+body.single-gym_builder_class .single-heading {
+    margin: 32px 0 20px;
+    color: #333B32;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+/* Class schedule */
+body.single-gym_builder_class .class-sessions {
+    display: grid;
+    gap: 12px;
+}
+
+body.single-gym_builder_class .class-session {
+    padding: 20px;
+    border: 1px solid #D8DFD0;
+    border-radius: 4px;
+    background-color: #F5F1E9;
+}
+
+body.single-gym_builder_class .class-session-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+body.single-gym_builder_class .class-session-day {
+    color: #333B32;
+    font-weight: 600;
+}
+
+body.single-gym_builder_class .class-session-time {
+    color: #292925;
+}
+
+body.single-gym_builder_class .class-session-trainer {
+    color: #78836B;
+    text-decoration: none;
+}
+
+body.single-gym_builder_class .class-session-trainer:hover {
+    text-decoration: underline;
+}
+
+body.single-gym_builder_class .class-session-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 12px;
+}
+
+body.single-gym_builder_class .gb-tt-register,
+body.single-gym_builder_class .gb-di-btn,
+body.single-gym_builder_class .gym-builder-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 20px;
+    border: 1px solid #333B32;
+    border-radius: 4px;
+    background-color: #333B32;
+    color: #FFFFFF;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+body.single-gym_builder_class .gb-tt-register:hover,
+body.single-gym_builder_class .gb-di-btn:hover,
+body.single-gym_builder_class .gym-builder-btn:hover {
+    background-color: #78836B;
+    border-color: #78836B;
+    color: #FFFFFF;
+}
+
+body.single-gym_builder_class .gb-di-btn {
+    gap: 6px;
+}
+
+body.single-gym_builder_class .gb-tt-spots {
+    color: #78836B;
+    font-size: 13px;
+}
+
+/* Class plans */
+body.single-gym_builder_class .class-plan-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+body.single-gym_builder_class .class-plan-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border: 1px solid #D8DFD0;
+    border-radius: 4px;
+    background-color: #F5F1E9;
+}
+
+body.single-gym_builder_class .class-plan-card b {
+    color: #333B32;
+    font-size: 16px;
+}
+
+body.single-gym_builder_class .class-plan-card small {
+    color: #292925;
+}
+
+body.single-gym_builder_class .class-plan-price {
+    color: #78836B;
+    font-weight: 600;
+}
+
+/* Booking card */
+body.single-gym_builder_class .class-booking-card {
+    align-self: start;
+    padding: 24px;
+    border: 1px solid #D8DFD0;
+    border-radius: 4px;
+    background-color: #F5F1E9;
+}
+
+body.single-gym_builder_class .class-booking-price {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #D8DFD0;
+}
+
+body.single-gym_builder_class .class-booking-price small,
+body.single-gym_builder_class .class-booking-price span {
+    color: #78836B;
+}
+
+body.single-gym_builder_class .class-booking-price b {
+    color: #333B32;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 500;
+}
+
+body.single-gym_builder_class .class-booking-note {
+    margin: 20px 0;
+    color: #292925;
+    line-height: 1.6;
+}
+
+body.single-gym_builder_class .class-booking-trainer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+body.single-gym_builder_class .class-trainer-initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #D8DFD0;
+    color: #333B32;
+}
+
+body.single-gym_builder_class .class-booking-trainer b {
+    display: block;
+    color: #333B32;
+}
+
+body.single-gym_builder_class .class-booking-trainer-link {
+    width: 100%;
+    text-align: center;
+}
+
+/* Focus states */
+body.single-gym_builder_class a:focus-visible,
+body.single-gym_builder_class button:focus-visible {
+    outline: 2px solid #78836B;
+    outline-offset: 3px;
+}
+
+/* Tablet */
+@media (max-width: 870px) {
+    body.single-gym_builder_class .class-single-layout {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        padding: 32px;
+    }
+
+    body.single-gym_builder_class .class-booking-card {
+        width: 100%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 540px) {
+    body.single-gym_builder_class .gym-builder-single-class-wrapper {
+        padding: 40px 16px;
+    }
+
+    body.single-gym_builder_class .class-thumb,
+    body.single-gym_builder_class .class-thumb-fallback {
+        min-height: 180px;
+    }
+
+    body.single-gym_builder_class .class-thumb-fallback span {
+        font-size: 36px;
+    }
+
+    body.single-gym_builder_class .class-single-layout {
+        gap: 28px;
+        padding: 24px 18px;
+    }
+
+    body.single-gym_builder_class .entry-title {
+        font-size: 38px;
+    }
+
+    body.single-gym_builder_class .single-heading {
+        font-size: 26px;
+    }
+
+    body.single-gym_builder_class .class-session {
+        padding: 16px;
+    }
+
+    body.single-gym_builder_class .class-session-main {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    body.single-gym_builder_class .class-session-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    body.single-gym_builder_class .gb-tt-register,
+    body.single-gym_builder_class .gb-di-btn {
+        width: 100%;
+    }
+
+    body.single-gym_builder_class .class-booking-card {
+        padding: 20px;
+    }
+}
+
+/* Yoga trainer detail */
+body.single-gym_builder_trainer .gym-builder-single-trainer-wrapper {
+    padding: 80px 24px;
+    background-color: #F5F1E9;
+}
+
+body.single-gym_builder_trainer .post-wrapper {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+body.single-gym_builder_trainer .gym-builder-trainer-info,
+body.single-gym_builder_trainer .trainer-single {
+    color: #292925;
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* Trainer introduction */
+body.single-gym_builder_trainer .gym-builder-trainer-info {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+    margin-bottom: 48px;
+    padding: 40px;
+    border: 1px solid #D8DFD0;
+    border-radius: 4px;
+    background-color: #FFFFFF;
+}
+
+body.single-gym_builder_trainer .gym-builder-trainer-info .thumb {
+    overflow: hidden;
+    border-radius: 4px;
+    background-color: #D8DFD0;
+}
+
+body.single-gym_builder_trainer .trainer-thumb-fallback {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #D8DFD0 !important;
+    color: #333B32;
+}
+
+body.single-gym_builder_trainer .trainer-thumb-fallback span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+}
+
+body.single-gym_builder_trainer .trainer-content {
+    min-width: 0;
+}
+
+body.single-gym_builder_trainer .entry-title {
+    margin: 0 0 28px;
+    color: #333B32;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px;
+    font-weight: 500;
+}
+
+/* Trainer statistics */
+body.single-gym_builder_trainer .trainer-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin: 0 0 28px;
+    padding: 0;
+    list-style: none;
+}
+
+body.single-gym_builder_trainer .trainer-stats li {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+body.single-gym_builder_trainer .trainer-stats b {
+    color: #333B32;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+body.single-gym_builder_trainer .trainer-stats span {
+    color: #78836B;
+    font-size: 13px;
+}
+
+/* Trainer buttons */
+body.single-gym_builder_trainer .gym-builder-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 20px;
+    border: 1px solid #333B32;
+    border-radius: 4px;
+    background-color: #333B32;
+    color: #FFFFFF;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+body.single-gym_builder_trainer .gym-builder-btn:hover {
+    border-color: #78836B;
+    background-color: #78836B;
+    color: #FFFFFF;
+}
+
+/* Trainer content layout */
+body.single-gym_builder_trainer .trainer-single {
+    padding: 40px;
+    border: 1px solid #D8DFD0;
+    border-radius: 4px;
+    background-color: #FFFFFF;
+}
+
+body.single-gym_builder_trainer .trainer-single-cols {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 48px;
+}
+
+body.single-gym_builder_trainer .entry-content,
+body.single-gym_builder_trainer .trainer-single-rail {
+    min-width: 0;
+}
+
+body.single-gym_builder_trainer .heading {
+    margin: 0 0 20px;
+    color: #333B32;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+/* Trainer classes */
+body.single-gym_builder_trainer .trainer-classes {
+    display: grid;
+    gap: 12px;
+}
+
+body.single-gym_builder_trainer .trainer-class {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    border: 1px solid #D8DFD0;
+    border-radius: 4px;
+    background-color: #F5F1E9;
+    color: #292925;
+    text-decoration: none;
+}
+
+body.single-gym_builder_trainer .trainer-class:hover {
+    border-color: #78836B;
+    background-color: #D8DFD0;
+}
+
+body.single-gym_builder_trainer .trainer-class-swatch {
+    flex: 0 0 8px;
+    align-self: stretch;
+    border-radius: 4px;
+    background-color: #78836B !important;
+}
+
+body.single-gym_builder_trainer .trainer-class-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+body.single-gym_builder_trainer .trainer-class-name {
+    color: #333B32;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+}
+
+body.single-gym_builder_trainer .trainer-class-when {
+    color: #78836B;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+body.single-gym_builder_trainer .trainer-class-go {
+    color: #333B32;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Weekly schedule */
+body.single-gym_builder_trainer .trainer-week,
+body.single-gym_builder_trainer .trainer-rail-cta {
+    padding: 24px;
+    border: 1px solid #D8DFD0;
+    border-radius: 4px;
+    background-color: #F5F1E9;
+}
+
+body.single-gym_builder_trainer .trainer-week-days {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+body.single-gym_builder_trainer .trainer-week-days li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 4px;
+    background-color: #FFFFFF;
+    color: #78836B;
+}
+
+body.single-gym_builder_trainer .trainer-week-days li.is-on {
+    background-color: #D8DFD0;
+    color: #333B32;
+}
+
+body.single-gym_builder_trainer .trainer-week-days b {
+    font-weight: 600;
+}
+
+body.single-gym_builder_trainer .trainer-week-days span {
+    font-size: 14px;
+}
+
+/* Booking call to action */
+body.single-gym_builder_trainer .trainer-rail-cta {
+    margin-top: 20px;
+}
+
+body.single-gym_builder_trainer .trainer-rail-cta p {
+    color: #292925;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+body.single-gym_builder_trainer .trainer-rail-cta .gym-builder-btn {
+    width: 100%;
+}
+
+/* Focus states */
+body.single-gym_builder_trainer a:focus-visible,
+body.single-gym_builder_trainer button:focus-visible {
+    outline: 2px solid #78836B;
+    outline-offset: 3px;
+}
+
+/* Mobile */
+@media (max-width: 540px) {
+    body.single-gym_builder_trainer .gym-builder-single-trainer-wrapper {
+        padding: 40px 16px;
+    }
+
+    body.single-gym_builder_trainer .gym-builder-trainer-info {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        margin-bottom: 24px;
+        padding: 20px;
+    }
+
+    body.single-gym_builder_trainer .entry-title {
+        font-size: 38px;
+    }
+
+    body.single-gym_builder_trainer .trainer-stats {
+        gap: 18px;
+    }
+
+    body.single-gym_builder_trainer .trainer-single {
+        padding: 20px;
+    }
+
+    body.single-gym_builder_trainer .trainer-single-cols {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    body.single-gym_builder_trainer .trainer-class {
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    body.single-gym_builder_trainer .trainer-class-go {
+        width: 100%;
+    }
+
+    body.single-gym_builder_trainer .trainer-week,
+    body.single-gym_builder_trainer .trainer-rail-cta {
+        padding: 20px;
+    }
+}
