@@ -174,3 +174,16 @@ function flow_yoga_return_to_shop_url() {
     return home_url( '/webbshop/' );
 }
 add_filter( 'woocommerce_return_to_shop_redirect', 'flow_yoga_return_to_shop_url' );
+
+/**
+ * Add Flow Yoga favicon.
+ */
+function flow_yoga_add_favicon() {
+    $favicon_url = get_theme_file_uri( '/assets/images/flow-yoga-favicon.png' );
+    ?>
+
+    <link rel="icon" type="image/png" href="<?php echo esc_url( $favicon_url ); ?>" sizes="512x512">
+
+    <?php
+}
+add_action( 'wp_head', 'flow_yoga_add_favicon' );
