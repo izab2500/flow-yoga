@@ -165,3 +165,12 @@ function flow_yoga_save_event_date( $post_id ) {
     }
 }
 add_action( 'save_post_post', 'flow_yoga_save_event_date' );
+
+
+/**
+ * Redirect WooCommerce return-to-shop link to Flow Yoga webshop.
+ */
+function flow_yoga_return_to_shop_url() {
+    return home_url( '/webbshop/' );
+}
+add_filter( 'woocommerce_return_to_shop_redirect', 'flow_yoga_return_to_shop_url' );
