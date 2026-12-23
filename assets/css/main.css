@@ -3426,3 +3426,55 @@ body.single-gym_builder_trainer button:focus-visible {
         padding: 40px 20px 56px;
     }
 }
+
+/* ========================================
+   Page Templates
+======================================== */
+
+.page-content {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 64px 24px 80px;
+}
+
+.page-content__header {
+    margin-bottom: 32px;
+}
+
+.page-content__header h1 {
+    margin: 0;
+    color: var(--color-dark-green);
+    font-family: var(--font-heading);
+    font-size: 48px;
+    font-weight: 400;
+}
+
+.page-content__body {
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.page-content__image {
+    margin-bottom: 32px;
+}
+
+.page-content__image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Page Templates - Mobile */
+
+@media (max-width: 767px) {
+    .page-content {
+        padding: 40px 20px 56px;
+    }
+
+    .page-content__header h1 {
+        font-size: 36px;
+    }
+}
