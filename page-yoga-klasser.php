@@ -7,6 +7,48 @@
  */
 
 get_header();
+
+/**
+ * Get Gutenberg content by HTML anchor.
+ */
+$blocks = parse_blocks( get_post_field( 'post_content', get_queried_object_id() ) );
+$content = array();
+
+foreach ( $blocks as $block ) {
+    $anchor = $block['attrs']['anchor'] ?? '';
+
+    if ( $anchor ) {
+        $content[ $anchor ] = render_block( $block );
+    }
+}
+
+/**
+ * Add a CSS class to a specific HTML tag.
+ */
+$add_class = static function ( $html, $tag, $class ) {
+    return preg_replace_callback(
+        '/<' . preg_quote( $tag, '/' ) . '\b([^>]*)>/',
+        static function ( $matches ) use ( $tag, $class ) {
+            $attributes = $matches[1];
+
+            if ( preg_match( '/\bclass=(["\'])(.*?)\1/', $attributes, $class_match ) ) {
+                $new_classes = trim( $class_match[2] . ' ' . $class );
+
+                $attributes = preg_replace(
+                    '/\bclass=(["\'])(.*?)\1/',
+                    'class="' . esc_attr( $new_classes ) . '"',
+                    $attributes,
+                    1
+                );
+            } else {
+                $attributes .= ' class="' . esc_attr( $class ) . '"';
+            }
+
+            return '<' . $tag . $attributes . '>';
+        },
+        $html
+    );
+};
 ?>
 
 <main id="primary" class="site-main">
@@ -17,18 +59,15 @@ get_header();
 
             <div class="yoga-hero__content">
 
-                <p class="yoga-hero__eyebrow">
-                    VÅRA YOGAKLASSER
-                </p>
+                <?php
+                $hero_content = $content['yoga-hero-content'] ?? '';
 
-                <h1 class="yoga-hero__title">
-                    Hitta din väg till balans
-                </h1>
+                $hero_content = $add_class( $hero_content, 'p', 'yoga-hero__eyebrow' );
+                $hero_content = $add_class( $hero_content, 'h1', 'yoga-hero__title' );
+                $hero_content = $add_class( $hero_content, 'p', 'yoga-hero__text' );
 
-                <p class="yoga-hero__text">
-                    Upptäck våra yogaklasser och hitta den yogaform som passar
-                    din kropp, din vardag och dina behov.
-                </p>
+                echo $hero_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                ?>
 
                 <a class="button button--primary" href="<?php echo esc_url( home_url( '/schema-bokning/' ) ); ?>">
                     Se schema &amp; boka
@@ -45,19 +84,20 @@ get_header();
         <div class="yoga-classes__inner">
 
             <div class="yoga-classes__heading">
-                <p class="yoga-classes__eyebrow">
-                    Utforska våra yogaklasser
-                </p>
+                <?php
+                $classes_heading = $content['yoga-classes-heading'] ?? '';
 
-                <h2 class="yoga-classes__title">
-                    Hitta din yogastil
-                </h2>
+                $classes_heading = $add_class( $classes_heading, 'p', 'yoga-classes__eyebrow' );
+                $classes_heading = $add_class( $classes_heading, 'h2', 'yoga-classes__title' );
+
+                echo $classes_heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                ?>
             </div>
 
             <div class="yoga-classes__grid">
 
                 <article class="yoga-class-card">
-                   <div class="yoga-class-card__image">
+                    <div class="yoga-class-card__image">
                         <?php
                         echo wp_get_attachment_image(
                             51,
@@ -69,15 +109,14 @@ get_header();
                     </div>
 
                     <div class="yoga-class-card__content">
-                        <h3 class="yoga-class-card__title">
-                            Hatha Yoga
-                        </h3>
+                        <?php
+                        $hatha_content = $content['yoga-class-hatha'] ?? '';
 
-                        <p class="yoga-class-card__text">
-                            En lugn yogaform med fokus
-                            på grundpositioner,
-                            balans och andning
-                        </p>
+                        $hatha_content = $add_class( $hatha_content, 'h3', 'yoga-class-card__title' );
+                        $hatha_content = $add_class( $hatha_content, 'p', 'yoga-class-card__text' );
+
+                        echo $hatha_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                        ?>
                     </div>
                 </article>
 
@@ -94,15 +133,14 @@ get_header();
                     </div>
 
                     <div class="yoga-class-card__content">
-                        <h3 class="yoga-class-card__title">
-                            Vinyasa Yoga
-                        </h3>
+                        <?php
+                        $vinyasa_content = $content['yoga-class-vinyasa'] ?? '';
 
-                        <p class="yoga-class-card__text">
-                            Dynamisk rörelse där
-                            andning och rörelse
-                            följs åt
-                        </p>
+                        $vinyasa_content = $add_class( $vinyasa_content, 'h3', 'yoga-class-card__title' );
+                        $vinyasa_content = $add_class( $vinyasa_content, 'p', 'yoga-class-card__text' );
+
+                        echo $vinyasa_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                        ?>
                     </div>
                 </article>
 
@@ -119,22 +157,20 @@ get_header();
                     </div>
 
                     <div class="yoga-class-card__content">
-                        <h3 class="yoga-class-card__title">
-                            Yin yoga
-                        </h3>
+                        <?php
+                        $yin_content = $content['yoga-class-yin'] ?? '';
 
-                        <p class="yoga-class-card__text">
-                            Återhämtande positioner
-                            som hjälper kroppen att
-                            slappna av.
-                        </p>
+                        $yin_content = $add_class( $yin_content, 'h3', 'yoga-class-card__title' );
+                        $yin_content = $add_class( $yin_content, 'p', 'yoga-class-card__text' );
+
+                        echo $yin_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                        ?>
                     </div>
                 </article>
 
             </div>
         </div>
     </section>
-
 
 </main>
 
