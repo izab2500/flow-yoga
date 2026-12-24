@@ -7,6 +7,27 @@
  */
 
 get_header();
+
+$blocks = parse_blocks( get_post_field( 'post_content', get_queried_object_id() ) );
+
+$shop_hero = '';
+$shop_heading = '';
+
+foreach ( $blocks as $block ) {
+    $anchor = $block['attrs']['anchor'] ?? '';
+
+    if ( 'shop-hero-content' === $anchor ) {
+        foreach ( $block['innerBlocks'] as $inner_block ) {
+            $shop_hero .= render_block( $inner_block );
+        }
+    }
+
+    if ( 'shop-products-heading' === $anchor ) {
+        foreach ( $block['innerBlocks'] as $inner_block ) {
+            $shop_heading .= render_block( $inner_block );
+        }
+    }
+}
 ?>
 
 <main id="primary" class="site-main">
@@ -16,13 +37,23 @@ get_header();
 
             <div class="shop-hero__content">
 
-                <p class="shop-hero__eyebrow">
-                    Vår webbshop
-                </p>
+                <?php
+                $shop_hero = preg_replace(
+                    '/<p\b/',
+                    '<p class="shop-hero__eyebrow"',
+                    $shop_hero,
+                    1
+                );
 
-                <h1 class="shop-hero__title">
-                    Produkter för din yogapraktik
-                </h1>
+                $shop_hero = preg_replace(
+                    '/<h1\b/',
+                    '<h1 class="shop-hero__title"',
+                    $shop_hero,
+                    1
+                );
+
+                echo $shop_hero; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                ?>
 
             </div>
 
@@ -32,13 +63,21 @@ get_header();
     <section class="shop-products">
         <div class="shop-products__inner">
 
-            <h2 class="shop-products__title">
-                Flow Yogas Produkter
-            </h2>
+            <?php
+            $shop_heading = preg_replace(
+                '/<h2\b/',
+                '<h2 class="shop-products__title"',
+                $shop_heading,
+                1
+            );
 
-                <?php
-                echo do_shortcode('[products limit="4" columns="4" category="yogautrustning" orderby="date" order="ASC"]');
-                ?>
+            echo $shop_heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+            ?>
+
+            <?php
+            echo do_shortcode('[products limit="4" columns="4" category="yogautrustning" orderby="date" order="ASC"]');
+            ?>
+
         </div>
     </section>
 
