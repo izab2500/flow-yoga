@@ -7,6 +7,27 @@
  */
 
 get_header();
+
+$blocks = parse_blocks( get_post_field( 'post_content', get_queried_object_id() ) );
+
+$news_hero = '';
+$news_heading = '';
+
+foreach ( $blocks as $block ) {
+    $anchor = $block['attrs']['anchor'] ?? '';
+
+    if ( 'news-hero-content' === $anchor ) {
+        foreach ( $block['innerBlocks'] as $inner_block ) {
+            $news_hero .= render_block( $inner_block );
+        }
+    }
+
+    if ( 'news-posts-heading' === $anchor ) {
+        foreach ( $block['innerBlocks'] as $inner_block ) {
+            $news_heading .= render_block( $inner_block );
+        }
+    }
+}
 ?>
 
 <main id="primary" class="site-main">
@@ -14,16 +35,32 @@ get_header();
     <section class="news-hero">
         <div class="news-hero__inner">
             <div class="news-hero__content">
-                <p class="news-hero__eyebrow">Senaste nytt</p>
 
-                <h1 class="news-hero__title">
-                    Nyheter &amp; inspiration
-                </h1>
+                <?php
+                $news_hero = preg_replace(
+                    '/<p\b/',
+                    '<p class="news-hero__eyebrow"',
+                    $news_hero,
+                    1
+                );
 
-                <p class="news-hero__text">
-                    Ta del av nyheter, inspiration och tips från Flow Yoga.
-                    Här hittar du det senaste från vår yogastudio.
-                </p>
+                $news_hero = preg_replace(
+                    '/<h1\b/',
+                    '<h1 class="news-hero__title"',
+                    $news_hero,
+                    1
+                );
+
+                $news_hero = preg_replace(
+                    '/<p\b/',
+                    '<p class="news-hero__text"',
+                    $news_hero,
+                    1
+                );
+
+                echo $news_hero; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                ?>
+
             </div>
         </div>
     </section>
@@ -32,8 +69,25 @@ get_header();
         <div class="news-posts__inner">
 
             <div class="news-posts__header">
-                <p class="news-posts__eyebrow">Från vår studio</p>
-                <h2 class="news-posts__title">Inspiration &amp; nyheter</h2>
+
+                <?php
+                $news_heading = preg_replace(
+                    '/<p\b/',
+                    '<p class="news-posts__eyebrow"',
+                    $news_heading,
+                    1
+                );
+
+                $news_heading = preg_replace(
+                    '/<h2\b/',
+                    '<h2 class="news-posts__title"',
+                    $news_heading,
+                    1
+                );
+
+                echo $news_heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                ?>
+
             </div>
 
             <?php
