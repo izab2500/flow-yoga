@@ -7,6 +7,20 @@
  */
 
 get_header();
+
+while ( have_posts() ) :
+    the_post();
+
+    $blocks = parse_blocks( get_the_content() );
+    $content = array();
+
+    foreach ( $blocks as $block ) {
+        $anchor = $block['attrs']['anchor'] ?? '';
+
+        if ( $anchor ) {
+            $content[ $anchor ] = render_block( $block );
+        }
+    }
 ?>
 
 <main id="primary" class="site-main">
@@ -16,61 +30,29 @@ get_header();
         <div class="about-hero__inner">
 
             <div class="about-hero__content">
-                <p class="about-hero__eyebrow">
-                    Vår filosofi
-                </p>
-
-                <h1 class="about-hero__title">
-                    Yoga med plats för hela dig
-                </h1>
-
-                <p class="about-hero__text">
-                    Flow Yoga är en plats för rörelse, återhämtning och gemenskap.
-                    Här får du utforska yoga i din egen takt, oavsett tidigare erfarenhet.
-                </p>
+                <?php echo $content['about-hero'] ?? ''; ?>
             </div>
 
             <div class="about-hero__image">
-    <?php
-    echo wp_get_attachment_image(
-        47,
-        'large',
-        false,
-        array(
-            'class' => 'about-hero__photo',
-        )
-    );
-    ?>
-</div>
+                <?php
+                echo wp_get_attachment_image(
+                    47,
+                    'large',
+                    false,
+                    array(
+                        'class' => 'about-hero__photo',
+                    )
+                );
+                ?>
+            </div>
 
         </div>
     </section>
 
-
     <!-- Values section -->
     <section class="about-values">
         <div class="about-values__inner">
-
-            <p class="about-values__eyebrow">
-                Det vi tror på
-            </p>
-
-            <h2 class="about-values__title">
-                Yoga handlar om mer än rörelse
-            </h2>
-
-            <p class="about-values__text">
-                Vi tror på yoga utan prestation eller krav. Hos oss får
-                du möta dig själv där du är, lyssna på kroppen och hitta
-                en balans som fungerar i din vardag.
-            </p>
-
-            <div class="about-values__list">
-                <span>Närvaro</span>
-                <span>Gemenskap</span>
-                <span>Balans</span>
-            </div>
-
+            <?php echo $content['about-values'] ?? ''; ?>
         </div>
     </section>
 
@@ -79,15 +61,24 @@ get_header();
         <div class="about-team__inner">
 
             <div class="about-team__heading">
-                <h2 class="about-team__title">
-                    Människorna bakom Flow Yoga
-                </h2>
+                <?php
+                $team_heading = $content['about-team-heading'] ?? '';
 
-                <p class="about-team__intro">
-                    Vi brinner för att skapa en trygg och välkomnande plats
-                    där alla kan utvecklas genom yoga.
-                </p>
-            </div>
+                $team_heading = str_replace(
+                    '<h2',
+                    '<h2 class="about-team__title"',
+                    $team_heading
+                );
+
+                $team_heading = str_replace(
+                    '<p',
+                    '<p class="about-team__intro"',
+                    $team_heading
+                );
+
+                echo $team_heading;
+                ?>
+        </div>
 
             <div class="about-team__grid">
 
@@ -106,10 +97,8 @@ get_header();
                     </div>
 
                     <div class="team-card__content">
-                        <h3 class="team-card__name">Emma Andersson</h3>
-                        <p class="team-card__role">
-                            Hatha- och stärkande yoga
-                        </p>
+                         <h3 class="team-card__name">Emma Andersson</h3>
+                        <p class="team-card__role">Hatha- och stärkande yoga</p>
                     </div>
                 </article>
 
@@ -129,9 +118,7 @@ get_header();
 
                     <div class="team-card__content">
                         <h3 class="team-card__name">Sara Svensson</h3>
-                        <p class="team-card__role">
-                            Vinyasa- och yin yoga
-                        </p>
+                        <p class="team-card__role">Vinyasa- och yin yoga</p>
                     </div>
                 </article>
 
@@ -139,41 +126,33 @@ get_header();
         </div>
     </section>
 
-
     <!-- Studio section -->
     <section class="about-studio">
         <div class="about-studio__inner">
 
             <div class="about-studio__content">
-                <h2 class="about-studio__title">
-                    Vår studio
-                </h2>
-
-                <p class="about-studio__text">
-                    Vår studio är skapad för att vara en lugn
-                    och välkomnande plats där du kan släppa
-                    vardagens stress. Här finns utrymme för
-                    rörelse, återhämtning och gemenskap.
-                </p>
+                <?php echo $content['about-studio'] ?? ''; ?>
             </div>
 
             <div class="about-studio__image">
-            <?php
-            echo wp_get_attachment_image(
-                50,
-                'large',
-                false,
-                array(
-                    'class' => 'about-studio__photo',
-                )
-            );
-            ?>
-        </div>
+                <?php
+                echo wp_get_attachment_image(
+                    50,
+                    'large',
+                    false,
+                    array(
+                        'class' => 'about-studio__photo',
+                    )
+                );
+                ?>
+            </div>
 
         </div>
     </section>
 
-
 </main>
 
-<?php get_footer(); ?>
+<?php
+endwhile;
+
+get_footer();
