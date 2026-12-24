@@ -1,3 +1,4 @@
+
 <?php
 /**
  * Front page template.
@@ -6,6 +7,57 @@
  */
 
 get_header();
+
+/**
+ * Get Gutenberg content by HTML anchor.
+ */
+$blocks = parse_blocks( get_post_field( 'post_content', get_queried_object_id() ) );
+$content = array();
+
+foreach ( $blocks as $block ) {
+    $anchor = $block['attrs']['anchor'] ?? '';
+
+    if ( $anchor ) {
+        $content[ $anchor ] = render_block( $block );
+    }
+}
+
+/**
+ * Add a CSS class to a specific occurrence of an HTML tag.
+ */
+$add_class = static function ( $html, $tag, $class, $occurrence = 1 ) {
+    $count = 0;
+
+    return preg_replace_callback(
+        '/<' . preg_quote( $tag, '/' ) . '\b([^>]*)>/',
+        static function ( $matches ) use ( $tag, $class, $occurrence, &$count ) {
+            $count++;
+
+            if ( $count !== $occurrence ) {
+                return $matches[0];
+            }
+
+            $attributes = $matches[1];
+
+            if ( preg_match( '/\bclass=(["\'])(.*?)\1/', $attributes, $class_match ) ) {
+                $existing_classes = $class_match[2];
+                $new_classes      = trim( $existing_classes . ' ' . $class );
+
+                $attributes = preg_replace(
+                    '/\bclass=(["\'])(.*?)\1/',
+                    'class="' . esc_attr( $new_classes ) . '"',
+                    $attributes,
+                    1
+                );
+            } else {
+                $attributes .= ' class="' . esc_attr( $class ) . '"';
+            }
+
+            return '<' . $tag . $attributes . '>';
+        },
+        $html
+    );
+};
 ?>
 
 <main id="primary" class="site-main">
@@ -15,18 +67,22 @@ get_header();
         <div class="home-hero__inner">
 
             <div class="home-hero__content">
-                <p class="home-hero__eyebrow">
-                    Välkommen till FLOW YOGA
-                </p>
+                <?php
+                $hero_content = $content['home-hero-content'] ?? '';
 
-                <h1 class="home-hero__title">
-                    Finn din balans.
-                    <span>Finn ditt flow.</span>
-                </h1>
+                $hero_content = $add_class( $hero_content, 'p', 'home-hero__eyebrow', 1 );
+                $hero_content = $add_class( $hero_content, 'h1', 'home-hero__title' );
+                $hero_content = $add_class( $hero_content, 'p', 'home-hero__text', 2 );
 
-                <p class="home-hero__text">
-                    Upptäck yoga, välmående och inspiration för en mer balanserad vardag.
-                </p>
+                $hero_content = preg_replace(
+                    '/Finn din balans\.\s*Finn ditt flow\./',
+                    'Finn din balans.<span>Finn ditt flow.</span>',
+                    $hero_content,
+                    1
+                );
+
+                echo $hero_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                ?>
 
                 <div class="home-hero__actions">
                     <a class="button button--primary" href="<?php echo esc_url( home_url( '/schema-bokning/' ) ); ?>">
@@ -61,76 +117,97 @@ get_header();
         <div class="yoga-styles__inner">
 
             <div class="yoga-styles__heading">
-                <h2 class="yoga-styles__title">Hitta din yogastil</h2>
-                <p class="yoga-styles__intro">
-                    Utforska våra klasser och hitta den yogaform som passar dig.
-                </p>
+                <?php
+                $yoga_heading = $content['home-yoga-heading'] ?? '';
+
+                $yoga_heading = $add_class( $yoga_heading, 'h2', 'yoga-styles__title' );
+                $yoga_heading = $add_class( $yoga_heading, 'p', 'yoga-styles__intro' );
+
+                echo $yoga_heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                ?>
             </div>
 
-            
-<div class="yoga-styles__grid">
+            <div class="yoga-styles__grid">
 
-    <article class="yoga-card">
-        <?php
-        echo wp_get_attachment_image(
-            32,
-            'large',
-            false,
-            array(
-                'class' => 'yoga-card__image',
-            )
-        );
-        ?>
-        <h3 class="yoga-card__title">Hatha Yoga</h3>
-        <p class="yoga-card__text">
-            Lugn yoga med fokus på grundpositioner och andning.
-        </p>
-        <a class="yoga-card__link" href="<?php echo esc_url( home_url( '/yoga-klasser/' ) ); ?>">
-            Läs mer <span aria-hidden="true">→</span>
-        </a>
-    </article>
+                <article class="yoga-card">
+                    <?php
+                    echo wp_get_attachment_image(
+                        32,
+                        'large',
+                        false,
+                        array(
+                            'class' => 'yoga-card__image',
+                        )
+                    );
+                    ?>
 
-    <article class="yoga-card">
-        <?php
-        echo wp_get_attachment_image(
-            33,
-            'large',
-            false,
-            array(
-                'class' => 'yoga-card__image',
-            )
-        );
-        ?>
-        <h3 class="yoga-card__title">Vinyasa Yoga</h3>
-        <p class="yoga-card__text">
-            Dynamiska rörelser i takt med andningen.
-        </p>
-        <a class="yoga-card__link" href="<?php echo esc_url( home_url( '/yoga-klasser/' ) ); ?>">
-            Läs mer <span aria-hidden="true">→</span>
-        </a>
-    </article>
+                    <?php
+                    $hatha_content = $content['home-yoga-hatha'] ?? '';
 
-    <article class="yoga-card">
-        <?php
-        echo wp_get_attachment_image(
-            34,
-            'large',
-            false,
-            array(
-                'class' => 'yoga-card__image',
-            )
-        );
-        ?>
-        <h3 class="yoga-card__title">Yin Yoga</h3>
-        <p class="yoga-card__text">
-            Återhämtande yoga med mjuka, längre positioner.
-        </p>
-        <a class="yoga-card__link" href="<?php echo esc_url( home_url( '/yoga-klasser/' ) ); ?>">
-            Läs mer <span aria-hidden="true">→</span>
-        </a>
-    </article>
+                    $hatha_content = $add_class( $hatha_content, 'h3', 'yoga-card__title' );
+                    $hatha_content = $add_class( $hatha_content, 'p', 'yoga-card__text' );
 
-        </div>
+                    echo $hatha_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                    ?>
+
+                    <a class="yoga-card__link" href="<?php echo esc_url( home_url( '/yoga-klasser/' ) ); ?>">
+                        Läs mer <span aria-hidden="true">→</span>
+                    </a>
+                </article>
+
+                <article class="yoga-card">
+                    <?php
+                    echo wp_get_attachment_image(
+                        33,
+                        'large',
+                        false,
+                        array(
+                            'class' => 'yoga-card__image',
+                        )
+                    );
+                    ?>
+
+                    <?php
+                    $vinyasa_content = $content['home-yoga-vinyasa'] ?? '';
+
+                    $vinyasa_content = $add_class( $vinyasa_content, 'h3', 'yoga-card__title' );
+                    $vinyasa_content = $add_class( $vinyasa_content, 'p', 'yoga-card__text' );
+
+                    echo $vinyasa_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                    ?>
+
+                    <a class="yoga-card__link" href="<?php echo esc_url( home_url( '/yoga-klasser/' ) ); ?>">
+                        Läs mer <span aria-hidden="true">→</span>
+                    </a>
+                </article>
+
+                <article class="yoga-card">
+                    <?php
+                    echo wp_get_attachment_image(
+                        34,
+                        'large',
+                        false,
+                        array(
+                            'class' => 'yoga-card__image',
+                        )
+                    );
+                    ?>
+
+                    <?php
+                    $yin_content = $content['home-yoga-yin'] ?? '';
+
+                    $yin_content = $add_class( $yin_content, 'h3', 'yoga-card__title' );
+                    $yin_content = $add_class( $yin_content, 'p', 'yoga-card__text' );
+
+                    echo $yin_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                    ?>
+
+                    <a class="yoga-card__link" href="<?php echo esc_url( home_url( '/yoga-klasser/' ) ); ?>">
+                        Läs mer <span aria-hidden="true">→</span>
+                    </a>
+                </article>
+
+            </div>
 
         </div>
     </section>
@@ -139,29 +216,29 @@ get_header();
     <!-- About section -->
     <section class="home-about">
         <div class="home-about__inner">
+
             <div class="home-about__image">
-        <?php
-        echo wp_get_attachment_image(
-        35,
-        'large',
-        false,
-        array(
-            'class' => 'home-about__photo',
-        )
-        );
-        ?>
-        </div>
+                <?php
+                echo wp_get_attachment_image(
+                    35,
+                    'large',
+                    false,
+                    array(
+                        'class' => 'home-about__photo',
+                    )
+                );
+                ?>
+            </div>
 
             <div class="home-about__content">
-                <h2 class="home-about__title">
-                    Yoga med plats för hela dig
-                </h2>
+                <?php
+                $about_content = $content['home-about-content'] ?? '';
 
-                <p class="home-about__text">
-                    En plats för återhämtning, rörelse och balans. Hos
-                    Flow Yoga möts du av en varm och välkomnande miljö
-                    där du får utvecklas i din egen takt.
-                </p>
+                $about_content = $add_class( $about_content, 'h2', 'home-about__title' );
+                $about_content = $add_class( $about_content, 'p', 'home-about__text' );
+
+                echo $about_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                ?>
 
                 <a class="button button--primary" href="<?php echo esc_url( home_url( '/om-oss/' ) ); ?>">
                     Läs mer om oss
@@ -192,19 +269,21 @@ get_header();
             <div class="home-events__inner">
 
                 <div class="home-events__heading">
-                    <h2 class="home-events__title">
-                        Aktuellt på Flow Yoga
-                    </h2>
+                    <?php
+                    $events_heading = $content['home-events-heading'] ?? '';
 
-                    <p class="home-events__intro">
-                        Upptäck våra kommande workshops, evenemang och yogaupplevelser
-                    </p>
+                    $events_heading = $add_class( $events_heading, 'h2', 'home-events__title' );
+                    $events_heading = $add_class( $events_heading, 'p', 'home-events__intro' );
+
+                    echo $events_heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                    ?>
                 </div>
 
                 <div class="home-events__grid">
                     <?php while ( $events_query->have_posts() ) : ?>
                         <?php
                         $events_query->the_post();
+
                         $event_date = get_post_meta(
                             get_the_ID(),
                             '_flow_yoga_event_date',
@@ -260,20 +339,20 @@ get_header();
     <?php endif; ?>
 
     <?php wp_reset_postdata(); ?>
-    
+
 
     <!-- Booking section -->
     <section class="home-booking">
         <div class="home-booking__inner">
 
-            <h2 class="home-booking__title">
-                Hitta en tid som passar dig
-            </h2>
+            <?php
+            $booking_content = $content['home-booking-content'] ?? '';
 
-            <p class="home-booking__text">
-                Ge dig tid för rörelse och återhämtning. Utforska
-                vårt schema och boka din nästa yogaklass hos oss.
-            </p>
+            $booking_content = $add_class( $booking_content, 'h2', 'home-booking__title' );
+            $booking_content = $add_class( $booking_content, 'p', 'home-booking__text' );
+
+            echo $booking_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+            ?>
 
             <a class="button button--primary" href="<?php echo esc_url( home_url( '/schema-bokning/' ) ); ?>">
                 Se schema &amp; boka
@@ -282,20 +361,19 @@ get_header();
         </div>
     </section>
 
-    
+
     <!-- Community section -->
     <section class="home-community">
         <div class="home-community__inner">
 
-            <h2 class="home-community__title">
-                Bli en del av Flow Yoga
-            </h2>
+            <?php
+            $community_content = $content['home-community-content'] ?? '';
 
-            <p class="home-community__text">
-                Vi ser fram emot att träffa dig! Oavsett om du är
-                nybörjare eller erfaren yogi är du varmt välkommen till
-                vår gemenskap.
-            </p>
+            $community_content = $add_class( $community_content, 'h2', 'home-community__title' );
+            $community_content = $add_class( $community_content, 'p', 'home-community__text' );
+
+            echo $community_content; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+            ?>
 
             <a class="button button--primary" href="<?php echo esc_url( home_url( '/kontakt/' ) ); ?>">
                 Kontakta oss
@@ -303,7 +381,6 @@ get_header();
 
         </div>
     </section>
-
 
 </main>
 
