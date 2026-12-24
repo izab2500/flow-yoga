@@ -7,6 +7,18 @@
  */
 
 get_header();
+
+$blocks = parse_blocks( get_post_field( 'post_content', get_queried_object_id() ) );
+$booking_hero = '';
+
+foreach ( $blocks as $block ) {
+    if ( ( $block['attrs']['anchor'] ?? '' ) === 'booking-hero-content' ) {
+        foreach ( $block['innerBlocks'] as $inner_block ) {
+            $booking_hero .= render_block( $inner_block );
+        }
+        break;
+    }
+}
 ?>
 
 <main id="primary" class="site-main">
@@ -15,30 +27,49 @@ get_header();
     <section class="booking-hero">
         <div class="booking-hero__inner">
 
-            <p class="booking-hero__eyebrow">
-                SCHEMA &amp; BOKNING
-            </p>
+            <?php
+            $booking_hero = preg_replace(
+                '/<p\b/',
+                '<p class="booking-hero__eyebrow"',
+                $booking_hero,
+                1
+            );
 
-            <h1 class="booking-hero__title">
-                Hitta en tid som passar dig
-            </h1>
+            $booking_hero = preg_replace(
+                '/<h1\b/',
+                '<h1 class="booking-hero__title"',
+                $booking_hero,
+                1
+            );
 
-            <p class="booking-hero__text">
-                Utforska veckans yogaklasser och boka din plats.
-                Vi ser fram emot att träffa dig på mattan!
-            </p>
+            $booking_hero = preg_replace(
+                '/<p\b/',
+                '<p class="booking-hero__text"',
+                $booking_hero,
+                1
+            );
+
+            echo $booking_hero; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+            ?>
 
         </div>
     </section>
 
-   <div class="booking-timetable">
+    
+    <div class="booking-timetable">
         <?php
-        while ( have_posts() ) :
-            the_post();
-            the_content();
-        endwhile;
+        $timetable_content = '';
+
+        foreach ( $blocks as $block ) {
+            if ( ( $block['attrs']['anchor'] ?? '' ) !== 'booking-hero-content' ) {
+                $timetable_content .= render_block( $block );
+            }
+        }
+
+        echo do_shortcode( $timetable_content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         ?>
-</div>
+    </div>
+
 
 </main>
 
