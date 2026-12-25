@@ -61,23 +61,38 @@ while ( have_posts() ) :
         <div class="about-team__inner">
 
             <div class="about-team__heading">
-                <?php
+            <?php
                 $team_heading = $content['about-team-heading'] ?? '';
 
-                $team_heading = str_replace(
-                    '<h2',
-                    '<h2 class="about-team__title"',
-                    $team_heading
-                );
+                $team_heading = preg_replace_callback(
+                    '/<(h2|p)\b([^>]*)>/',
+                    function ( $matches ) {
+                        $class = 'h2' === $matches[1]
+                            ? 'about-team__title'
+                            : 'about-team__intro';
 
-                $team_heading = str_replace(
-                    '<p',
-                    '<p class="about-team__intro"',
+                        $attributes = $matches[2];
+
+                        if ( preg_match( '/\bclass=(["\'])(.*?)\1/', $attributes, $class_match ) ) {
+                            $new_class = trim( $class . ' ' . $class_match[2] );
+
+                            $attributes = preg_replace(
+                                '/\bclass=(["\']).*?\1/',
+                                'class="' . esc_attr( $new_class ) . '"',
+                                $attributes,
+                                1
+                            );
+                        } else {
+                            $attributes .= ' class="' . esc_attr( $class ) . '"';
+                        }
+
+                        return '<' . $matches[1] . $attributes . '>';
+                    },
                     $team_heading
                 );
 
                 echo $team_heading;
-                ?>
+            ?>
         </div>
 
             <div class="about-team__grid">
