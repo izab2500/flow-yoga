@@ -36,30 +36,44 @@ foreach ( $blocks as $block ) {
         <div class="news-hero__inner">
             <div class="news-hero__content">
 
-                <?php
-                $news_hero = preg_replace(
-                    '/<p\b/',
-                    '<p class="news-hero__eyebrow"',
-                    $news_hero,
-                    1
-                );
+    <?php
+        $news_hero = preg_replace_callback(
+            '/<(p|h1)\b([^>]*)>/',
+            function ( $matches ) {
+                static $paragraph_count = 0;
 
-                $news_hero = preg_replace(
-                    '/<h1\b/',
-                    '<h1 class="news-hero__title"',
-                    $news_hero,
-                    1
-                );
+                if ( 'h1' === $matches[1] ) {
+                    $class = 'news-hero__title';
+                } else {
+                    $class = 0 === $paragraph_count
+                        ? 'news-hero__eyebrow'
+                        : 'news-hero__text';
 
-                $news_hero = preg_replace(
-                    '/<p\b/',
-                    '<p class="news-hero__text"',
-                    $news_hero,
-                    1
-                );
+                    $paragraph_count++;
+                }
 
-                echo $news_hero; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                ?>
+                $attributes = $matches[2];
+
+                if ( preg_match( '/\bclass=(["\'])(.*?)\1/', $attributes, $class_match ) ) {
+                    $new_class = trim( $class . ' ' . $class_match[2] );
+
+                    $attributes = preg_replace(
+                        '/\bclass=(["\']).*?\1/',
+                        'class="' . esc_attr( $new_class ) . '"',
+                        $attributes,
+                        1
+                    );
+                } else {
+                    $attributes .= ' class="' . esc_attr( $class ) . '"';
+                }
+
+                return '<' . $matches[1] . $attributes . '>';
+            },
+            $news_hero
+        );
+
+        echo $news_hero; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+    ?>
 
             </div>
         </div>
@@ -71,18 +85,31 @@ foreach ( $blocks as $block ) {
             <div class="news-posts__header">
 
                 <?php
-                $news_heading = preg_replace(
-                    '/<p\b/',
-                    '<p class="news-posts__eyebrow"',
-                    $news_heading,
-                    1
-                );
+                $news_heading = preg_replace_callback(
+                    '/<(p|h2)\b([^>]*)>/',
+                    function ( $matches ) {
+                        $class = 'p' === $matches[1]
+                            ? 'news-posts__eyebrow'
+                            : 'news-posts__title';
 
-                $news_heading = preg_replace(
-                    '/<h2\b/',
-                    '<h2 class="news-posts__title"',
-                    $news_heading,
-                    1
+                        $attributes = $matches[2];
+
+                        if ( preg_match( '/\bclass=(["\'])(.*?)\1/', $attributes, $class_match ) ) {
+                            $new_class = trim( $class . ' ' . $class_match[2] );
+
+                            $attributes = preg_replace(
+                                '/\bclass=(["\']).*?\1/',
+                                'class="' . esc_attr( $new_class ) . '"',
+                                $attributes,
+                                1
+                            );
+                        } else {
+                            $attributes .= ' class="' . esc_attr( $class ) . '"';
+                        }
+
+                        return '<' . $matches[1] . $attributes . '>';
+                    },
+                    $news_heading
                 );
 
                 echo $news_heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
