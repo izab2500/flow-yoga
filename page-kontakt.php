@@ -36,30 +36,44 @@ foreach ( $blocks as $block ) {
         <div class="contact-hero__inner">
             <div class="contact-hero__content">
 
-                <?php
-                $contact_hero = preg_replace(
-                    '/<p\b/',
-                    '<p class="contact-hero__eyebrow"',
-                    $contact_hero,
-                    1
-                );
+        <?php
+            $contact_hero = preg_replace_callback(
+                '/<(p|h1)\b([^>]*)>/',
+                function ( $matches ) {
+                    static $paragraph_count = 0;
 
-                $contact_hero = preg_replace(
-                    '/<h1\b/',
-                    '<h1 class="contact-hero__title"',
-                    $contact_hero,
-                    1
-                );
+                    if ( 'h1' === $matches[1] ) {
+                        $class = 'contact-hero__title';
+                    } else {
+                        $class = 0 === $paragraph_count
+                            ? 'contact-hero__eyebrow'
+                            : 'contact-hero__text';
 
-                $contact_hero = preg_replace(
-                    '/<p\b/',
-                    '<p class="contact-hero__text"',
-                    $contact_hero,
-                    1
-                );
+                        $paragraph_count++;
+                    }
 
-                echo $contact_hero; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                ?>
+                    $attributes = $matches[2];
+
+                    if ( preg_match( '/\bclass=(["\'])(.*?)\1/', $attributes, $class_match ) ) {
+                        $new_class = trim( $class . ' ' . $class_match[2] );
+
+                        $attributes = preg_replace(
+                            '/\bclass=(["\']).*?\1/',
+                            'class="' . esc_attr( $new_class ) . '"',
+                            $attributes,
+                            1
+                        );
+                    } else {
+                        $attributes .= ' class="' . esc_attr( $class ) . '"';
+                    }
+
+                    return '<' . $matches[1] . $attributes . '>';
+                },
+                $contact_hero
+            );
+
+            echo $contact_hero; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+        ?>
 
             </div>
         </div>
@@ -68,10 +82,27 @@ foreach ( $blocks as $block ) {
     <section class="contact-form">
         <div class="contact-form__inner">
 
-            <?php
-            $contact_heading = preg_replace(
-                '/<p\b/',
-                '<p class="contact-form__signature"',
+           <?php
+            $contact_heading = preg_replace_callback(
+                '/<p\b([^>]*)>/',
+                function ( $matches ) {
+                    $attributes = $matches[1];
+
+                    if ( preg_match( '/\bclass=(["\'])(.*?)\1/', $attributes, $class_match ) ) {
+                        $new_class = trim( 'contact-form__signature ' . $class_match[2] );
+
+                        $attributes = preg_replace(
+                            '/\bclass=(["\']).*?\1/',
+                            'class="' . esc_attr( $new_class ) . '"',
+                            $attributes,
+                            1
+                        );
+                    } else {
+                        $attributes .= ' class="contact-form__signature"';
+                    }
+
+                    return '<p' . $attributes . '>';
+                },
                 $contact_heading,
                 1
             );
