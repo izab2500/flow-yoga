@@ -27,30 +27,44 @@ foreach ( $blocks as $block ) {
     <section class="booking-hero">
         <div class="booking-hero__inner">
 
-            <?php
-            $booking_hero = preg_replace(
-                '/<p\b/',
-                '<p class="booking-hero__eyebrow"',
-                $booking_hero,
-                1
-            );
+           <?php
+            $booking_hero = preg_replace_callback(
+                '/<(p|h1)\b([^>]*)>/',
+                function ( $matches ) {
+                    static $paragraph_count = 0;
 
-            $booking_hero = preg_replace(
-                '/<h1\b/',
-                '<h1 class="booking-hero__title"',
-                $booking_hero,
-                1
-            );
+                    if ( 'h1' === $matches[1] ) {
+                        $class = 'booking-hero__title';
+                    } else {
+                        $class = 0 === $paragraph_count
+                            ? 'booking-hero__eyebrow'
+                            : 'booking-hero__text';
 
-            $booking_hero = preg_replace(
-                '/<p\b/',
-                '<p class="booking-hero__text"',
-                $booking_hero,
-                1
+                        $paragraph_count++;
+                    }
+
+                    $attributes = $matches[2];
+
+                    if ( preg_match( '/\bclass=(["\'])(.*?)\1/', $attributes, $class_match ) ) {
+                        $new_class = trim( $class . ' ' . $class_match[2] );
+
+                        $attributes = preg_replace(
+                            '/\bclass=(["\']).*?\1/',
+                            'class="' . esc_attr( $new_class ) . '"',
+                            $attributes,
+                            1
+                        );
+                    } else {
+                        $attributes .= ' class="' . esc_attr( $class ) . '"';
+                    }
+
+                    return '<' . $matches[1] . $attributes . '>';
+                },
+                $booking_hero
             );
 
             echo $booking_hero; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-            ?>
+        ?>
 
         </div>
     </section>
@@ -66,10 +80,11 @@ foreach ( $blocks as $block ) {
             }
         }
 
+        $timetable_content = preg_replace( '/<p>\s*(\[gbclass\b.*?\])\s*<\/p>/s', '$1', $timetable_content );
+
         echo do_shortcode( $timetable_content ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
         ?>
     </div>
-
 
 </main>
 
