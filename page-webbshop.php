@@ -38,22 +38,35 @@ foreach ( $blocks as $block ) {
             <div class="shop-hero__content">
 
                 <?php
-                $shop_hero = preg_replace(
-                    '/<p\b/',
-                    '<p class="shop-hero__eyebrow"',
-                    $shop_hero,
-                    1
-                );
+                    $shop_hero = preg_replace_callback(
+                        '/<(p|h1)\b([^>]*)>/',
+                        function ( $matches ) {
+                            $class = 'p' === $matches[1]
+                                ? 'shop-hero__eyebrow'
+                                : 'shop-hero__title';
 
-                $shop_hero = preg_replace(
-                    '/<h1\b/',
-                    '<h1 class="shop-hero__title"',
-                    $shop_hero,
-                    1
-                );
+                            $attributes = $matches[2];
 
-                echo $shop_hero; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-                ?>
+                            if ( preg_match( '/\bclass=(["\'])(.*?)\1/', $attributes, $class_match ) ) {
+                                $new_class = trim( $class . ' ' . $class_match[2] );
+
+                                $attributes = preg_replace(
+                                    '/\bclass=(["\']).*?\1/',
+                                    'class="' . esc_attr( $new_class ) . '"',
+                                    $attributes,
+                                    1
+                                );
+                            } else {
+                                $attributes .= ' class="' . esc_attr( $class ) . '"';
+                            }
+
+                            return '<' . $matches[1] . $attributes . '>';
+                        },
+                        $shop_hero
+                    );
+
+                    echo $shop_hero; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+?>
 
             </div>
 
@@ -64,14 +77,31 @@ foreach ( $blocks as $block ) {
         <div class="shop-products__inner">
 
             <?php
-            $shop_heading = preg_replace(
-                '/<h2\b/',
-                '<h2 class="shop-products__title"',
-                $shop_heading,
-                1
-            );
+                $shop_heading = preg_replace_callback(
+                    '/<h2\b([^>]*)>/',
+                    function ( $matches ) {
+                        $attributes = $matches[1];
 
-            echo $shop_heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+                        if ( preg_match( '/\bclass=(["\'])(.*?)\1/', $attributes, $class_match ) ) {
+                            $new_class = trim( 'shop-products__title ' . $class_match[2] );
+
+                            $attributes = preg_replace(
+                                '/\bclass=(["\']).*?\1/',
+                                'class="' . esc_attr( $new_class ) . '"',
+                                $attributes,
+                                1
+                            );
+                        } else {
+                            $attributes .= ' class="shop-products__title"';
+                        }
+
+                        return '<h2' . $attributes . '>';
+                    },
+                    $shop_heading,
+                    1
+                );
+
+                echo $shop_heading; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
             ?>
 
             <?php
